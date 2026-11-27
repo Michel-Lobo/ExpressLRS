@@ -10,6 +10,7 @@
 #include "options.h"
 
 #if defined(PLATFORM_ESP32)
+#include "AnalogHandset.h"
 #include "AutoDetect.h"
 #endif
 
@@ -18,6 +19,12 @@ Handset *handset;
 static bool initialize()
 {
 #if defined(PLATFORM_ESP32)
+    // Gimbals and switches wired directly to this MCU (self-contained radio)
+    if (AnalogHandset::isConfigured())
+    {
+        handset = new AnalogHandset();
+        return true;
+    }
     if (GPIO_PIN_RCSIGNAL_RX == GPIO_PIN_RCSIGNAL_TX)
     {
         handset = new AutoDetect();

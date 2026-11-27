@@ -1,0 +1,31 @@
+{
+    "radio_sck": 12,
+    "radio_miso": 13,
+    "radio_mosi": 11,
+    "radio_nss": 10,
+    "radio_busy": 9,
+    "radio_dio1": 8,
+    "radio_rst": 44,
+    "power_txen": 7,
+    "power_rxen": 43,
+    "power_lna_gain": 12,
+    "power_min": 0,
+    "power_high": 4,
+    "power_max": 4,
+    "power_default": 2,
+    "power_control": 0,
+    "power_values": [-15, -11, -8, -5, -1],
+
+    "handset_adc": [1, 2, 3, 4],
+    "handset_adc_invert": 0,
+    "handset_adc_linear": 4,
+    "handset_sw_ladder": [5, 6],
+    "handset_sw_ladder_mv": [2500, 1560, 1160],
+    "handset_sw_toggle": 0,
+
+    "button": 0,
+    "led_rgb": 48,
+    "led_rgb_isgrb": true,
+    "ledidx_rgb_status": [0],
+    "ledidx_rgb_boot": [0]
+}

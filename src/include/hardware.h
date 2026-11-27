@@ -174,6 +174,19 @@ typedef enum {
     HARDWARE_vtx_amp_pwm_25mW,
     HARDWARE_vtx_amp_pwm_100mW,
 
+    // Analog handset (joysticks/switches wired directly to the TX MCU)
+    HARDWARE_handset_adc,
+    HARDWARE_handset_adc_count,
+    HARDWARE_handset_adc_invert,
+    HARDWARE_handset_adc_linear,
+    HARDWARE_handset_sw,
+    HARDWARE_handset_sw_count,
+    HARDWARE_handset_sw_toggle,
+    HARDWARE_handset_sw_ladder,
+    HARDWARE_handset_sw_ladder_count,
+    HARDWARE_handset_sw_ladder_mv,
+    HARDWARE_handset_sw_ladder_mv_count,
+
     HARDWARE_LAST
 } nameType;
 

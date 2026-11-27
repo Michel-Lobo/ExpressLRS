@@ -158,7 +158,18 @@ typedef enum {
     X(HARDWARE_vtx_amp_vpd_25mW, "vtx_amp_vpd_25mW", ARRAY) \
     X(HARDWARE_vtx_amp_vpd_100mW, "vtx_amp_vpd_100mW", ARRAY) \
     X(HARDWARE_vtx_amp_pwm_25mW, "vtx_amp_pwm_25mW", ARRAY) \
-    X(HARDWARE_vtx_amp_pwm_100mW, "vtx_amp_pwm_100mW", ARRAY)
+    X(HARDWARE_vtx_amp_pwm_100mW, "vtx_amp_pwm_100mW", ARRAY) \
+    X(HARDWARE_handset_adc, "handset_adc", ARRAY) \
+    X(HARDWARE_handset_adc_count, "handset_adc", COUNT) \
+    X(HARDWARE_handset_adc_invert, "handset_adc_invert", INT) \
+    X(HARDWARE_handset_adc_linear, "handset_adc_linear", INT) \
+    X(HARDWARE_handset_sw, "handset_sw", ARRAY) \
+    X(HARDWARE_handset_sw_count, "handset_sw", COUNT) \
+    X(HARDWARE_handset_sw_toggle, "handset_sw_toggle", INT) \
+    X(HARDWARE_handset_sw_ladder, "handset_sw_ladder", ARRAY) \
+    X(HARDWARE_handset_sw_ladder_count, "handset_sw_ladder", COUNT) \
+    X(HARDWARE_handset_sw_ladder_mv, "handset_sw_ladder_mv", ARRAY) \
+    X(HARDWARE_handset_sw_ladder_mv_count, "handset_sw_ladder_mv", COUNT)
 
 #define X(pos, str, typ) static const char name_##pos[] PROGMEM = str;
 HARDWARE_FIELDS(X)

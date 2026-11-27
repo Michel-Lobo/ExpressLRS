@@ -235,6 +235,17 @@ def doConfiguration(file, defines, config, target_name, device_name, rx_as_tx):
 def appendConfiguration(source, target, env):
     target_name = env.get('PIOENV', '')
     device_name = env.get('DEVICE_NAME', None)
+    # A local hardware layout file (e.g. targets/layouts/*.json) embedded directly,
+    # without going through hardware/targets.json
+    layout_file = env.GetProjectOption('custom_board_layout', None)
+    if layout_file is not None:
+        product_name = env.GetProjectOption('custom_board_layout_name', 'Custom')
+        lua_name = device_name if device_name is not None else product_name[:16]
+        defines = json.JSONEncoder().encode(env['OPTIONS_JSON'])
+        with open(str(target[0]), "r+b") as firmware_file:
+            appendToFirmware(firmware_file, product_name, lua_name, defines, {}, layout_file, None)
+        return
+
     config = env.GetProjectOption('board_config', None)
     # Fall back to the environment variable so a configuration can be selected
     # without a TTY, e.g. ELRS_UNIFIED_CONFIG=radiomaster.tx_dual.nomad pio run -t upload

@@ -752,6 +752,14 @@ TxConfig::SetDefaults(bool commit)
             }
         }
     };
+#if defined(PLATFORM_ESP32)
+    // Self-contained radio (gimbals on this MCU): the handset is always "connected" so WiFi never
+    // auto-starts. Make a long press (~2s) start WiFi instead of cycling power.
+    if (hardware_i16_array(HARDWARE_handset_adc) != nullptr)
+    {
+        default_actions1.val.actions[1] = {true, 3, ACTION_START_WIFI};
+    }
+#endif
     m_config.buttonColors[0].raw = default_actions1.raw;
 
     // Set defaults for button 2
